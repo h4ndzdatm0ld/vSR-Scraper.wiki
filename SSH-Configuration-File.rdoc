@@ -9,19 +9,19 @@ sudo nano config (You will be prompted for your password)
 -----------
 Paste the following script into the new file you are creating and replace anything in {} with the correct information:
 
-* user = This should be the username you used while installing your WSL Ubuntu instance. 
+* user = This is the USERNAME to log into the JumpServer.
 
 * hostname = This is is the JumpServer IP address. You can find this in the vSIM SIM Info document.
 -----------
 
-host jumphost
+Host jumphost
   IdentityFile ~/.ssh/id_rsa
   IdentitiesOnly yes
-  user {htinoco}
+  user {USERNAME}
   hostname {10.0.0.182}
 
-host * !jumphost
-  ProxyCommand ssh jumphost nc %h %p
+Host 192.168.0.*
+  ProxyCommand ssh jumphost -W %h:%p
 
 -----------
 
