@@ -10,3 +10,5 @@ The vSR Scraper Program requires the use of SSH Proxy through the Jumpserver, th
 * cd ~/.ssh
 * ssh-keygen -t rsa
 * ssh-copy-id USERNAME@JUMPSERVER-IP
+
+Verify you can log into the Jumpserver without a password, by "ssh user@jumpserver-ip"
