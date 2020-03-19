@@ -1,1 +1,0 @@
-How to create the SSH Configuration File:

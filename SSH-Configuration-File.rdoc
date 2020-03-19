@@ -1,0 +1,28 @@
+How to create the SSH Configuration File:
+
+# Open Ubuntu WSL
+
+Type the following:
+cd ~/.ssh
+sudo nano config (You will be prompted for your password)
+
+-----------
+Paste the following script into the new file you are creating and replace anything in {} with the correct information:
+
+* user = This should be the username you used while installing your WSL Ubuntu instance. 
+
+* hostname = This is is the JumpServer IP address. You can find this in the vSIM SIM Info document.
+-----------
+
+host jumphost
+  IdentityFile ~/.ssh/id_rsa
+  IdentitiesOnly yes
+  user {htinoco}
+  hostname {10.0.0.182}
+
+host * !jumphost
+  ProxyCommand ssh jumphost nc %h %p
+
+-----------
+
+To save the file, press CTRL+X, followed by Y and ENTER. 
